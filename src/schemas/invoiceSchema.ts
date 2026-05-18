@@ -5,7 +5,8 @@ export const TAX_RATE_OPTIONS = [0, 5, 10, 15, 20] as const
 export const invoiceItemSchema = z.object({
   description: z.string().min(1, 'Item name is required'),
   quantity: z.coerce.number().min(1, 'Quantity must be at least 1'),
-  price: z.coerce.number().min(0, 'Price must be 0 or greater'),
+  // price: z.coerce.number().min(0, 'Price must be 0 or greater'),
+  price: z.coerce.number().positive('Price must be greater than 0'),
   taxRate: z.coerce.number().min(0, 'Tax rate cannot be negative').max(100, 'Tax rate cannot exceed 100%'),
 })
 
